@@ -328,7 +328,7 @@ export const translations: Record<Locale, TranslationContent> = {
       contact: "Contact",
       imprint: "Imprint",
       privacy: "Privacy Policy",
-      copyright: "© 2025 Huurbaken GmbH",
+      copyright: "© 2026 Huurbaken GmbH",
     },
   },
   nl: {
@@ -528,7 +528,7 @@ export const translations: Record<Locale, TranslationContent> = {
       contact: "Contact",
       imprint: "Colofon",
       privacy: "Privacy",
-      copyright: "© 2025 Huurbaken GmbH",
+      copyright: "© 2026 Huurbaken GmbH",
     },
   },
 };
