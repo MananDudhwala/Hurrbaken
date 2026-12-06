@@ -153,7 +153,7 @@ export default function App() {
             </div>
 
             <a
-              className="group flex items-center gap-2 rounded-full bg-[#e9c86f] px-4 py-3 text-sm font-semibold text-[#102f26] transition hover:bg-[#f1d98f] sm:px-5"
+              className="group flex items-center gap-1.5 rounded-full bg-[#e9c86f] px-3.5 py-2 text-xs font-semibold text-[#102f26] transition hover:bg-[#f1d98f] sm:gap-2 sm:px-5 sm:py-3 sm:text-sm"
               href="#kontakt"
             >
               {t.nav.cta}
