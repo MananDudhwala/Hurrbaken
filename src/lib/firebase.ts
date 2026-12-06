@@ -1,5 +1,3 @@
-import { initializeApp } from "firebase/app";
-import { addDoc, collection, getFirestore, serverTimestamp } from "firebase/firestore";
 import type { Locale } from "../i18n/translations";
 
 const firebaseConfig = {
@@ -10,11 +8,6 @@ const firebaseConfig = {
   messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
-
-const isConfigured = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
-
-const app = isConfigured ? initializeApp(firebaseConfig) : null;
-const db = app ? getFirestore(app) : null;
 
 export interface PropertyInquiry {
   address: string;
@@ -28,9 +21,15 @@ export interface PropertyInquiry {
 }
 
 export async function savePropertyInquiry(inquiry: PropertyInquiry): Promise<void> {
-  if (!db) {
+  if (!firebaseConfig.apiKey || !firebaseConfig.projectId) {
     throw new Error("Firebase is not configured. Add VITE_FIREBASE_* variables to .env.");
   }
+
+  const [{ getApp, getApps, initializeApp }, { addDoc, collection, getFirestore, serverTimestamp }] =
+    await Promise.all([import("firebase/app"), import("firebase/firestore")]);
+
+  const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
+  const db = getFirestore(app);
 
   await addDoc(collection(db, "inquiries"), {
     ...inquiry,

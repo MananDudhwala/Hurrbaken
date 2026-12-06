@@ -53,6 +53,7 @@ export default function App() {
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const t = translations[locale];
 
   useEffect(() => {
@@ -105,8 +106,38 @@ export default function App() {
     }
   }
 
+  useEffect(() => {
+    let frame = 0;
+
+    function updateProgress() {
+      frame = 0;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0);
+    }
+
+    function onScroll() {
+      if (!frame) {
+        frame = window.requestAnimationFrame(updateProgress);
+      }
+    }
+
+    updateProgress();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) {
+        window.cancelAnimationFrame(frame);
+      }
+    };
+  }, []);
+
   return (
     <div className="min-h-screen overflow-hidden bg-[#f4f1e9] text-[#102f26]">
+      <div
+        aria-hidden="true"
+        className="fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-[#e9c86f] transition-transform duration-75"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+      />
       <header className="animate-[hero-fade_700ms_100ms_both_cubic-bezier(0.22,1,0.36,1)] absolute inset-x-0 top-0 z-30">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 py-5 sm:px-10 sm:py-6 lg:px-16">
           <a className="flex shrink-0 items-center gap-2 text-white sm:gap-2.5" href="#">
@@ -203,7 +234,9 @@ export default function App() {
                 <img
                   alt={t.hero.imageAlt}
                   className="h-full w-full object-cover object-center"
-                  src="/huurbaken-building.png"
+                  decoding="async"
+                  fetchPriority="high"
+                  src="/huurbaken-building.jpg"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#102f26]/40 via-transparent to-transparent" />
               </div>
@@ -280,7 +313,9 @@ export default function App() {
             <img
               alt={t.directPurchase.imageAlt}
               className="h-full w-full object-cover object-center grayscale-[15%]"
-              src="/huurbaken-building.png"
+              decoding="async"
+              loading="lazy"
+              src="/huurbaken-building.jpg"
             />
             <div className="absolute inset-0 bg-[#b99950]/10 mix-blend-multiply" />
             </div>
