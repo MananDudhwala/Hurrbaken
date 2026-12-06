@@ -1,0 +1,10 @@
+{
+  "description": "Connects owners of rented homes and buildings in Germany with a direct buyer, offering a straightforward way to explore a property sale.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
