@@ -9,6 +9,10 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
+const recaptchaSiteKey = import.meta.env.VITE_FIREBASE_RECAPTCHA_SITE_KEY;
+
+let appCheckInitialized = false;
+
 export interface PropertyInquiry {
   address: string;
   propertyType: string;
@@ -29,6 +33,16 @@ export async function savePropertyInquiry(inquiry: PropertyInquiry): Promise<voi
     await Promise.all([import("firebase/app"), import("firebase/firestore")]);
 
   const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
+
+  if (recaptchaSiteKey && !appCheckInitialized) {
+    const { initializeAppCheck, ReCaptchaV3Provider } = await import("firebase/app-check");
+    initializeAppCheck(app, {
+      provider: new ReCaptchaV3Provider(recaptchaSiteKey),
+      isTokenAutoRefreshEnabled: true,
+    });
+    appCheckInitialized = true;
+  }
+
   const db = getFirestore(app);
 
   await addDoc(collection(db, "inquiries"), {

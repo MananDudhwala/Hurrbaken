@@ -3,6 +3,7 @@ export type Locale = "en" | "nl";
 export interface TranslationContent {
   meta: {
     title: string;
+    description: string;
   };
   nav: {
     profile: string;
@@ -118,6 +119,9 @@ export interface TranslationContent {
       submit: string;
       submitting: string;
       error: string;
+      invalidName: string;
+      invalidContact: string;
+      invalidUnits: string;
       privacy: string;
     };
   };
@@ -134,6 +138,8 @@ export const translations: Record<Locale, TranslationContent> = {
   en: {
     meta: {
       title: "Huurbaken — Direct Acquisition of Rented Residential Properties",
+      description:
+        "Direct buyer of rented apartments and multi-family buildings in Germany. Confidential valuation and direct offer without brokers or open-market listings.",
     },
     nav: {
       profile: "Acquisition Profile",
@@ -319,6 +325,9 @@ export const translations: Record<Locale, TranslationContent> = {
         submit: "Offer Property",
         submitting: "Sending...",
         error: "Could not send your inquiry. Please try again or call us directly.",
+        invalidName: "Please enter a valid name (letters only, at least 2 characters).",
+        invalidContact: "Please enter a valid phone number (7–15 digits) or email address.",
+        invalidUnits: "Please enter a valid number of units (1–9999).",
         privacy:
           "By submitting, you agree to the confidential processing of your details.",
       },
@@ -334,6 +343,8 @@ export const translations: Record<Locale, TranslationContent> = {
   nl: {
     meta: {
       title: "Huurbaken — Directe aankoop van verhuurde woningen",
+      description:
+        "Directe koper van verhuurde appartementen en meergezinswoningen. Vertrouwelijke waardebepaling en een direct bod zonder makelaar of openbare verkoop.",
     },
     nav: {
       profile: "Aankoopprofiel",
@@ -519,6 +530,9 @@ export const translations: Record<Locale, TranslationContent> = {
         submit: "Woning aanbieden",
         submitting: "Verzenden...",
         error: "Uw aanvraag kon niet worden verzonden. Probeer het opnieuw of bel ons direct.",
+        invalidName: "Vul een geldige naam in (alleen letters, minimaal 2 tekens).",
+        invalidContact: "Vul een geldig telefoonnummer (7–15 cijfers) of e-mailadres in.",
+        invalidUnits: "Vul een geldig aantal wooneenheden in (1–9999).",
         privacy:
           "Door te verzenden gaat u akkoord met de vertrouwelijke verwerking van uw gegevens.",
       },

@@ -16,7 +16,7 @@ export function Header({ locale, onLocaleChange, nav }: HeaderProps) {
           <span className="text-base font-semibold tracking-[-0.03em] sm:text-[19px]">Huurbaken</span>
         </a>
 
-        <nav className="hidden items-center gap-7 text-[13px] text-white/80 lg:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-7 text-[13px] text-white/80 lg:flex">
           <a className="transition-colors hover:text-white" href="#ankaufsprofil">{nav.profile}</a>
           <a className="transition-colors hover:text-white" href="#ablauf">{nav.process}</a>
           <a className="transition-colors hover:text-white" href="#ueber-uns">{nav.about}</a>
