@@ -1,6 +1,6 @@
 import { FormEvent, useRef, useState } from "react";
 import { Locale, TranslationContent } from "../i18n/translations";
-import { savePropertyInquiry } from "../lib/firebase";
+import { initAppCheck, savePropertyInquiry } from "../lib/firebase";
 import { ArrowIcon, CheckIcon } from "./Icons";
 
 interface ContactSectionProps {
@@ -134,7 +134,13 @@ export function ContactSection({ locale, contact }: ContactSectionProps) {
             </div>
           </div>
         ) : (
-          <form className="grid gap-x-5 gap-y-6 sm:grid-cols-2" onSubmit={handleSubmit}>
+          <form
+            className="grid gap-x-5 gap-y-6 sm:grid-cols-2"
+            onFocus={() => {
+              void initAppCheck().catch(() => {});
+            }}
+            onSubmit={handleSubmit}
+          >
             <div aria-hidden="true" className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0">
               <label>
                 Company Website

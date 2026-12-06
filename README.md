@@ -44,7 +44,7 @@ Direct acquisition of rented residential properties — multilingual (English & 
 
 ## Security Features
 
-- **Firebase App Check (reCAPTCHA v3):** Lazy-initialized in [`src/lib/firebase.ts`](src/lib/firebase.ts) using `VITE_FIREBASE_RECAPTCHA_SITE_KEY` so Firestore writes can be restricted to verified app traffic.
+- **Firebase App Check (reCAPTCHA Enterprise / Google Cloud Fraud Defense):** Lazy-initialized in [`src/lib/firebase.ts`](src/lib/firebase.ts) using `ReCaptchaEnterpriseProvider` and `VITE_FIREBASE_RECAPTCHA_SITE_KEY` so Firestore writes can be restricted to verified app traffic.
 - **Firestore Security Rules ([`firestore.rules`](firestore.rules)):**
   - `create`-only access on `inquiries` (`read`, `update`, and `delete` are denied).
   - Strict field whitelist (`hasAll` / `hasOnly`), data types (`string`, `int`), string length caps, `units` range (`1`–`9999`), allowed `locale` (`en` or `nl`), and server-enforced timestamp (`createdAt == request.time`).
